@@ -6,36 +6,14 @@ import AOS from "aos";
 import profile from "../assets/profile.png";
 import profile_new from "../assets/profile_new.png";
 import "aos/dist/aos.css";
-import Loader from "../components/Loader";
+// import Loader from "../components/Loader";
 import Skills from "./Skills";
 import About from "./About";
 import Projects from "./Projects";
-import Contact from "./Contact";
-import Experience from "./Experience";
+// import Contact from "./Contact";
+// import Experience from "./Experience";
 
-export default function Home() {
-    const [resume, setResume] = useState(null);
-
-    useEffect(() => {
-        axiosClient
-            .get("/resume")
-            .then(({ data }) => setResume(data))
-            .catch(console.error);
-
-        AOS.init({
-            duration: 900,
-            easing: "ease-out-cubic",
-            once: true,
-        });
-    }, []);
-
-    if (!resume)
-        return (
-            <div className="min-h-screen flex items-center justify-center text-gray-400">
-                <Loader />
-            </div>
-        );
-
+export default function Home({ resume }) {
     return (
         <div className="bg-[#05080f] text-white overflow-hidden">
             {/* HERO SECTION */}
@@ -53,7 +31,7 @@ export default function Home() {
                             <img
                                 src={profile_new}
                                 alt="profile"
-                                className=" filter grayscale object-cover "
+                                className="  grayscale hover:grayscale-0 transition-all duration-700 scale-105 hover:scale-100"
                             />
                         </div>
                     </div>
@@ -63,7 +41,7 @@ export default function Home() {
                         className="flex flex-col center  pt-20 sm:items-center md:items-start "
                         data-aos="fade-left"
                     >
-                        <h1 className="text-6xl md:text-7xl font-extrabold flex gap-2">
+                        <h1 className="text-6xl md:text-7xl font-extrabold flex gap-2 text-red-600 uppercase">
                             {resume.name}
                         </h1>
 
@@ -71,8 +49,8 @@ export default function Home() {
                             <Typewriter
                                 options={{
                                     strings: [
-                                        "Full Stack Developer",
                                         "Backend Developer",
+                                        "Full Stack Developer",
                                         "Frontend Developer",
                                     ],
                                     autoStart: true,
@@ -116,12 +94,12 @@ export default function Home() {
             {/* <About /> */}
 
             {/* SKILLS SECTION */}
-            <Skills />
+            <Skills skills={resume.skills} />
 
             {/* PROJECTS SECTION */}
-            <Projects />
+            <Projects projects={resume.projects} />
 
-            <About />
+            <About resume={resume} />
 
             {/* EXPERIENCE SECTION */}
             {/* <section className="pt-10 pb-20 relative z-10" data-aos="fade-up">

@@ -1,42 +1,77 @@
-import { FiExternalLink } from "react-icons/fi";
+import { FiLock, FiBarChart2, FiArrowRight, FiLayers } from "react-icons/fi";
 
 export default function ProjectCard({ project, onOpen }) {
     return (
         <div
             onClick={() => onOpen(project)}
             className="
-                group relative p-6 rounded-xl bg-white/5 border border-white/10 
-                backdrop-blur-md shadow-lg transition-all duration-300 
-                hover:-translate-y-2 hover:border-red-500 hover:shadow-red-500/30
-                overflow-hidden cursor-pointer
+                group relative p-8 rounded-2xl bg-gradient-to-br from-[#0f172a] to-[#05080f] 
+                border border-white/10 backdrop-blur-xl shadow-2xl transition-all duration-500 
+                hover:-translate-y-3 hover:border-red-500/40 hover:shadow-red-500/10
+                overflow-hidden cursor-pointer flex flex-col justify-between h-full
             "
         >
-            {/* Glow */}
-            <div className="absolute inset-0 bg-red-500 opacity-0 group-hover:opacity-10 blur-2xl transition duration-300"></div>
+            {/* Background Decorative Element */}
+            <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-red-500/5 blur-[80px] group-hover:bg-red-500/20 transition-all duration-700"></div>
 
             <div className="relative z-10">
-                <h3 className="text-xl font-semibold tracking-wide">
-                    {project.title}
+                {/* Status Badge & Icon */}
+                <div className="flex justify-between items-start mb-6">
+                    <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                        <FiLock className="text-red-500" /> Proprietary Tool
+                    </div>
+                    <FiLayers
+                        className="text-gray-600 group-hover:text-red-400 transition-colors"
+                        size={24}
+                    />
+                </div>
+
+                {/* Project Title */}
+                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-red-400 transition-colors">
+                    {project.name}
                 </h3>
 
-                <p className="text-gray-400 text-sm mt-3">{project.desc}</p>
+                {/* Summary */}
+                <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
+                    {project.summary}
+                </p>
 
-                <div className="flex flex-wrap gap-2 mt-4">
+                {/* RECRUITER SPECIAL: IMPACT SECTION */}
+                <div className="relative p-4 rounded-xl bg-gradient-to-r from-red-500/10 to-transparent border-l-2 border-red-500 mb-6">
+                    <div className="flex items-center gap-2 mb-1">
+                        <FiBarChart2 className="text-red-500" size={14} />
+                        <span className="text-[10px] uppercase tracking-widest font-black text-red-500">
+                            Measurable Impact
+                        </span>
+                    </div>
+                    <p className="text-red-50 text-[13px] font-medium italic">
+                        {project.impact}
+                    </p>
+                </div>
+            </div>
+
+            {/* Tech Stack & Footer */}
+            <div className="relative z-10">
+                <div className="flex flex-wrap gap-2 mb-6">
                     {project.tech?.map((t, i) => (
                         <span
                             key={i}
-                            className="px-3 py-1 text-xs bg-white/10 border border-white/10 rounded-md"
+                            className="px-2.5 py-1 text-[10px] font-bold text-gray-300 bg-white/5 border border-white/10 rounded group-hover:border-red-500/30 transition-colors"
                         >
                             {t}
                         </span>
                     ))}
                 </div>
 
-                {/* {project.link && (
-                    <p className="flex items-center gap-2 text-red-400 mt-4 text-sm">
-                        Visit Project <FiExternalLink />
-                    </p>
-                )} */}
+                {/* <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                    <span className="text-[10px] font-bold uppercase tracking-tighter text-gray-500 group-hover:text-white transition-all flex items-center gap-2">
+                        View Architecture{" "}
+                        <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+                    </span>
+                    <span className="text-[10px] text-gray-600 italic">
+                        Code Confidential
+                    </span>
+                </div> */}
             </div>
         </div>
     );
